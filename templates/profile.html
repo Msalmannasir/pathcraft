@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Profile · Pathcraft{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Skill profile</p>
+  <h1>Pathcraft</h1>
+  <p class="lede">Tell us where you are and where you’re headed. We’ll map the gaps against the skill graph.</p>
+</section>
+
+<form class="panel" method="post" action="/profile">
+  <div class="grid two">
+    <label>
+      <span>Display name</span>
+      <input name="display_name" value="{{ profile.display_name if profile else 'Learner' }}" required />
+    </label>
+    <label>
+      <span>Goal type</span>
+      <select name="goal_type" required>
+        {% for gt in goal_types %}
+        <option value="{{ gt.value }}" {% if profile and profile.goal.type.value == gt.value %}selected{% endif %}>{{ gt.value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+
+  <label>
+    <span>Goal (role, project, or stack name)</span>
+    <input name="goal_value" list="goal-presets" placeholder="e.g. backend engineer, saas api, TypeScript"
+           value="{{ profile.goal.value if profile else 'backend engineer' }}" required />
+    <datalist id="goal-presets">
+      {% for role in presets.role %}<option value="{{ role }}"></option>{% endfor %}
+      {% for project in presets.project %}<option value="{{ project }}"></option>{% endfor %}
+    </datalist>
+  </label>
+
+  <label>
+    <span>Experience</span>
+    <textarea name="experience" rows="3" placeholder="Years, domains, notable projects…">{{ profile.experience if profile else '' }}</textarea>
+  </label>
+
+  <fieldset class="skills">
+    <legend>Your skills &amp; levels</legend>
+    <p class="hint">Leave as “none” for skills you don’t have yet.</p>
+    <div class="skill-grid">
+      {% for skill in skills %}
+      <div class="skill-row">
+        <input type="hidden" name="skill_ids" value="{{ skill.id }}" />
+        <span class="skill-name">{{ skill.name }}</span>
+        <select name="skill_levels">
+          {% for level in levels %}
+          <option value="{{ level.value }}"
+            {% if level_map.get(skill.id, 'none') == level.value %}selected{% endif %}>
+            {{ level.value }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button type="submit" class="btn primary">Save profile &amp; analyze gaps</button>
+  </div>
+</form>
+{% endblock %}

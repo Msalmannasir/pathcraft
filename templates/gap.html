@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Gaps · Pathcraft{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Gap analysis</p>
+  <h1>What’s missing for {{ profile.goal.value }}</h1>
+  <p class="lede">Start from the skill graph. Uncheck skills to drop them, or add extras below.</p>
+</section>
+
+<div class="toolbar">
+  <form method="post" action="/gap/refresh">
+    <button type="submit" class="btn ghost">Recalculate from goal</button>
+  </form>
+  <a class="btn primary" href="/path">Continue to path</a>
+</div>
+
+<form class="panel" method="post" action="/gap/update">
+  {% if gaps %}
+  <ul class="gap-list">
+    {% for gap in gaps %}
+    <li>
+      <label class="gap-item">
+        <input type="checkbox" name="included" value="{{ gap.skill_id }}" {% if gap.included %}checked{% endif %} />
+        <span class="gap-name">{{ gap.name }}</span>
+        <span class="meta">have {{ gap.current_level.value }} → need {{ gap.required_level.value }}</span>
+      </label>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">No gaps — your profile already covers this goal.</p>
+  {% endif %}
+
+  <div class="grid two add-gap">
+    <label>
+      <span>Add skill to gaps</span>
+      <select name="add_skill_id">
+        <option value="">— optional —</option>
+        {% for skill in all_skills %}
+        <option value="{{ skill.id }}">{{ skill.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      <span>Required level</span>
+      <select name="add_level">
+        {% for level in levels %}
+        <option value="{{ level.value }}">{{ level.value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn primary">Update gap set</button>
+  </div>
+</form>
+{% endblock %}

@@ -29,6 +29,8 @@ app = create_app()
 def main() -> None:
     import uvicorn
 
+import utils.transport
+import utils.session
     uvicorn.run("pathcraft.app:app", host="127.0.0.1", port=8000, reload=True)
 
 

@@ -43,7 +43,7 @@ Don't squash, rebase or force-push your history, because that removes the link b
 - **Choice:** Python FastAPI + Jinja2 UI, no Node/React frontend.
 - **Why:** UI reads better on a screen recording than a CLI; staying pure Python protects the idiomatic-stack score; FastAPI/Pydantic match the agent ecosystem.
 - **Agent's role:** Coding agent proposed CLI first; steered to FastAPI+Jinja after deciding demo impact mattered more.
-- **Commits:** 
+- **Commits:** `e287d72`, `e55301b`
 - **Looking back:**
 
 ### D2. SQLite + in-repo skills.json
@@ -55,5 +55,5 @@ Don't squash, rebase or force-push your history, because that removes the link b
 - **Choice:** SQLite file under `data/` + copied `skills.json`.
 - **Why:** One-command local demo; no infra; graph stays versioned with the app.
 - **Agent's role:** Agent implemented store and graph loader from the chosen approach.
-- **Commits:** `e287d72`
+- **Commits:** `e287d72`, `e55301b`
 - **Looking back:**
